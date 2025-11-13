@@ -212,7 +212,7 @@ def schedule_session(session_name: str):
     m = SESSION_TIMES[session_name]["minute"]
     delay, target = compute_next_run_seconds(h, m)
 
-    t = threading.Timer(delay, lambda: threading.Thread(target=_worker_run_session, args=(session_name,), daemon=True).start())
+    t = threading.Timer(0, lambda: threading.Thread(target=_worker_run_session, args=(session_name,), daemon=True).start())
 
     with jobs_lock:
         # 如果已有 job，先取消旧的 timer（但是不强制中断正在运行的线程）
