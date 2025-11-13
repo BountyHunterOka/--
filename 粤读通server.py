@@ -158,12 +158,12 @@ def check_check(today_id):
     # 优先判断 seat 30，再判断 seat_numbers
     for i in ok.get('Data', {}).get('SeatingViewModels', []):
         if i.get('IsCanSelect') and i.get('SeatNum') == 30:
-            grab_remaining(i['SeatNum'], today_id)
+            # grab_remaining(i['SeatNum'], today_id)
             return {"ok": True, "seat": i['SeatNum']}
 
     for i in ok.get('Data', {}).get('SeatingViewModels', []):
         if i.get('IsCanSelect') and i.get('SeatNum') in seat_numbers:
-            grab_remaining(i['SeatNum'], today_id)
+            # grab_remaining(i['SeatNum'], today_id)
             return {"ok": True, "seat": i['SeatNum']}
 
     return {"ok": False, "seat": None}
